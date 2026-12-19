@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+    <!-- Contenu principal -->
+
+    <main>
+
+        {% if data_player == None %}
+            <title>Utilisateur inexistant</title>
+            <p>Cet utilisateur n'existe pas.</p>
+        {% else %}
+
+            <title>Profil de {{ data_player.pseudo }}</title>
+
+            <div class="container">
+            
+                <div class="element">
+
+                    <h1><b>{{data_player.pseudo}}</b></h1>
+
+                    {% if session and data_player.pseudo == session['username'] %}
+                        <p>Unité d'Argent Virtuel (UAV) : {{data_player.nb_uav}}</p>
+                    {% endif %}
+
+                    <h2>Liste des decks</h2>
+                    <ul>
+                        {% for deck in deck_list %}
+                        <li>
+                            <p><b>{{ deck.titre }}</b></p>
+                            <p>Stratégie/Description :<br>{{ deck.strategie }}</p>
+                            <p>Général : {{ generals[deck.titre] }}</p>
+                        </li>
+                        {% else %}
+                            <p>Aucun deck trouvé.</p>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+                <div class="element">
+
+                    {% if data_games %}
+                        <h2>{{nb_partie_jouee}} dernières parties jouées :</h2>
+                    {% else %}
+                        <b>Aucune partie jouée trouvée.</b>
+                    {% endif %}
+                    <ul>
+                        {% for data in data_games %}
+                            <li>
+                                <p>Le {{data[0]}}</p>
+                                <p>a gagné : {% if data[1][0] %} Oui {% else %} Non {% endif %}</p>
+                                <p>Deck utilisé : {{data[1][1]}} </p>
+                                <br>
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

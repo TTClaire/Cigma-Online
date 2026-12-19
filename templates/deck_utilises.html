@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decks utilisés</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+    <div class="login-container">
+        <h2>Decks utilisés</h2>
+        <form action="formulaire_decks_partie" method="POST">
+            <div class="form-group">
+                <label for="username">Deck utilisé durant la partie par joueur 1 :</label>
+                <input type="text" id="deck1" name="deck1" placeholder="idD du deck, joueur 1" required>
+            </div>
+            <div class="form-group">
+                <label for="username">Deck utilisé durant la partie par joueur 2 :</label>
+                <input type="text" id="deck2" name="deck2" placeholder="idD du deck, joueur 2" required>
+            </div>
+            <button type="submit" class="login-button">Suivant</button>
+        </form>
+    </div>
+</body>
+</html>

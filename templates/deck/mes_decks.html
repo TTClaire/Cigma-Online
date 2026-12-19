@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mes decks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+    
+    {% if mes_decks %}
+        <div class="login-container">
+            <h1>Mes decks <br></h1>
+            <ul>
+                {% for deck in mes_decks %}
+                    <li><h2>{{ deck[0] }}</h2></li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <h2>Vous n'avez aucun deck.</h2>
+    {% endif %}
+</body>
+</html>

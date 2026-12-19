@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection de cartes personnelle</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        h3 {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            position: relative;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+
+    <!-- Contenu de la page collection -->
+    <main>
+
+        <div class = "container">
+        
+            <form method="post" action="achat_carte">
+                <h3><input type=submit id="achat" name="achat" declencheur="None" value="Acheter une carte pour 1 UAV" class="purchase-button"></h3>
+            </form>
+
+        
+            {% if player %}
+
+                {% if cards %}
+                    <div class = "text-box">
+                        <h1>Collection de cartes</h1>
+                        <h1>de {{player}}</h1>
+                    </div>
+                {% else %}
+                    <h2>Vous n'avez pas encore de carte. <br> Cliquer sur le bouton pour en acheter une !</h2>
+                {% endif %}
+
+                {% for card in cards %}
+
+                    <div class="login-container">
+                        <h2>{{card.quantite}} × {{card.nomc}}</h2>
+                        <p>valeur d'attaque : {{card.valeur_attaque}} </p>
+                        <p>valeur de défense : {{card.valeur_defense}} </p>
+                    </div>
+
+                {% endfor %}
+                
+            {% endif %}
+        </div>
+    
+    </main>
+
+
+</body>
+</html>

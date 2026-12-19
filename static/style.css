@@ -1,0 +1,183 @@
+/* Style global */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding-top: 60px; /* Ajoute un espace pour compenser la hauteur de la navbar */
+}
+
+*{
+    margin: 0;
+    padding: 5;
+    box-sizing: border-box;
+}
+
+/* Style pour les containers*/
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Deux colonnes égales */
+    gap: 20px; /* Espacement entre les colonnes */
+}
+
+.element {
+    padding: 10px;
+    border: 1px solid #000;
+    text-align: center;
+}
+
+.text-box {
+    width: fit-content; /* Ajuste la largeur au contenu */
+    background-color: #f1f1f1; /* Couleur de fond (grise clair comme YouTube) */
+    padding: 10px 15px; /* Espacement intérieur */
+    border-radius: 8px; /* Coins arrondis */
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.2); /* Ombre légère */
+    font-family: Arial, sans-serif;
+    font-size: 16px; /* Taille de police */
+    color: #000; /* Couleur du texte */
+    margin: 10px; /* Espacement extérieur */
+}
+
+/* Style général du bouton */
+.purchase-button {
+    background-color: #4CAF50; /* Couleur de fond verte */
+    color: white; /* Couleur du texte */
+    font-size: 18px; /* Taille de la police */
+    font-weight: bold; /* Police en gras */
+    padding: 10px 20px; /* Espacement intérieur (vertical et horizontal) */
+    border: none; /* Suppression de la bordure */
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer; /* Curseur pointer */
+    transition: background-color 0.3s ease; /* Animation de la couleur */
+}
+
+/* Changement de style au survol */
+.purchase-button:hover {
+    background-color: #fad103; /* Nouvelle couleur de fond au survol */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Ombre légère */
+}
+
+
+/* Style global pour les paragraphes et les titres */
+p {
+    font-size: 20px;           /* Taille de la police */
+    color: #000000;            /* Couleur du texte */
+    line-height: 1;          /* Espacement entre les lignes */
+    margin: 10px 10px;            /* Marge haut/bas de 10px, gauche/droite 0 */
+    text-align: justify;       /* Justification du texte */
+    white-space: normal;
+}
+h1 {
+    white-space: normal;
+}
+
+h2 {
+    white-space: normal;
+}
+
+
+header {
+    /*background-color: #f8f8f8;*/
+    padding: 20px;
+    text-align: center;
+}
+
+/* Conteneur principal */
+.login-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+}
+
+/* Titre */
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Groupe de champs */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007BFF;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Bouton de connexion */
+.login-button {
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: #0056b3;
+}
+
+/* Barre de navigation */
+/* Barre de navigation */
+.navbar {
+    background-color: #007BFF;
+    padding: 10px 0;
+    text-align: center;
+    position: fixed; /* Fixe la barre en haut de la page */
+    top: 0; /* Place la barre tout en haut */
+    left: 0;
+    width: 100%; /* Barre pleine largeur */
+    z-index: 1000; /* Assure-toi qu'elle reste au-dessus des autres éléments */
+}
+
+.navbar ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar ul li {
+    margin: 0 15px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: #FFDD57;
+}
+
+

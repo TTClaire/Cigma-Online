@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction de decks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+    <!-- Contenu principal-->
+    <main>
+        <form method="POST" action="{{ url_for('construction_deck') }}">
+            <div>
+                <label for="nom_carte">Nom de la carte :</label>
+                <input type="text" id="nom_carte" name="nom_carte" placeholder="Nom de la carte" />
+            </div>
+            <div>
+                <label for="type_carte">Type de carte :</label>
+                <input type="text" id="type_carte" name="type_carte" placeholder="Type de la carte" />
+            </div>
+            <div>
+                <label for="couleur_mana">Couleur du mana :</label>
+                <input type="text" id="couleur_mana" name="couleur_mana" placeholder="Couleur du mana" />
+            </div>
+            <button type="submit">Rechercher</button>
+        </form>
+        
+        {% if cartes %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom de la carte</th>
+                        <th>Attaque</th>
+                        <th>Défense</th>
+                        <th>Couleur du mana</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for carte in cartes %}
+                        <tr>
+                            <td>{{ carte[0] }}</td>
+                            <td>{{ carte[1] }}</td>
+                            <td>{{ carte[2] }}</td>
+                            <td>{{ carte[3] }}</td>
+                            <td>{{ carte[4] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+        
+
+
+    </main>
+</body>

@@ -1,0 +1,56 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste de decks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+    <!-- Contenu de la page deck_info -->
+    <main>
+        <h1>Liste de decks</h1>
+        <ul>
+            {% for deck in all_decks %}
+            <li>
+                <h2>{{ deck.titre }}</h2>
+                <p>Créateur : {{ deck.pseudo }}</p>
+                <p>Stratégie : {{ deck.strategie }}</p>
+                <p>Général : {{ deck.general }}</p>
+                <h3>Cartes :</h3>
+                <ul>
+                    {% for carte in deck.cartes %}
+                    <li>
+                        {{ carte.nomC }} (Coût : {{ carte.cout }}, Types : {{ carte.types }},
+                        Attaque : {{ carte.attaque }}, Défense : {{ carte.defense }},
+                        Victoires : {{ carte.victoires }}, Défaites : {{ carte.defaites }})
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <form action="{{ url_for('copier_deck', deck_id=deck.idd) }}" method="POST">
+                    <button type="submit">Copier ce deck</button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>
+
+
+

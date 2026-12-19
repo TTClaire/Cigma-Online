@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header>
+        <h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="connexion">(Dé)connexion</a></li>
+                    <li><a href="creer_compte">Créer compte</a></li>
+                    <li><a href="profil">Profil</a></li>
+                    <li><a href="decks">Decks</a></li>
+                    <li><a href="collection">Collection</a></li>
+                    <li><a href="resultat_partie">Résultats</a></li>
+                </ul>
+            </nav>
+        </h1>
+    </header>
+
+
+    <!-- Contenu principal -->
+
+    <main>
+    
+        <h1>Vous avez gagné une nouvelle carte !</h1>
+
+        <div class="login-container">
+            <h2> {{card.nomc}} </h2>
+            <p>valeur d'attaque : {{card.valeur_attaque}} </p>
+            <p>valeur de défense : {{card.valeur_defense}} </p>
+        </div>
+    
+    </main>
+
+</body>
+</html>
